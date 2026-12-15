@@ -1,0 +1,288 @@
+<UserControl x:Class="VisionDeployLab.DockerLesson" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:VisionDeployLab"
+ Foreground="#EDF5FF" FontFamily="Microsoft YaHei UI" Background="#0B121C" FontSize="16">
+ <UserControl.Resources>
+  <SolidColorBrush x:Key="Mint" Color="#57E5C6"/>
+  <Style TargetType="TextBlock">
+   <Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style x:Key="quiet" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="Foreground" Value="#A4BAD1"/><Setter Property="FontSize" Value="16"/>
+  </Style>
+  <Style x:Key="heading" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="28"/>
+  </Style>
+  <Style x:Key="label" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="19"/>
+  </Style>
+  <Style x:Key="panel" TargetType="Border">
+   <Setter Property="CornerRadius" Value="15"/><Setter Property="BorderBrush" Value="#253950"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="Background" Value="#121F2F"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#21344B"/><Setter Property="Foreground" Value="#DFEEFF"/>
+   <Setter Property="Padding" Value="18,11"/><Setter Property="Margin" Value="4,0"/>
+   <Setter Property="FontSize" Value="16"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="plate" CornerRadius="9" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="plate" Property="Opacity" Value=".8"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="plate" Property="Opacity" Value=".6"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="plate" Property="Opacity" Value=".4"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="go" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource Mint}"/><Setter Property="Foreground" Value="#092C2C"/>
+   <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style x:Key="toggle" TargetType="RadioButton">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#A4BDD5"/>
+   <Setter Property="Margin" Value="3,0"/><Setter Property="Padding" Value="16,10"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border x:Name="tab" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="8">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border><ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#FFFFFF"/></Trigger>
+     <Trigger Property="IsChecked" Value="True">
+      <Setter Property="Foreground" Value="{StaticResource Mint}"/><Setter Property="FontWeight" Value="Bold"/>
+      <Setter TargetName="tab" Property="Background" Value="#153B3B"/>
+     </Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </UserControl.Resources>
+ <Viewbox Stretch="Uniform">
+  <Grid Width="1240" Height="712" Background="#0B121C">
+   <Grid.RowDefinitions><RowDefinition Height="68"/><RowDefinition/></Grid.RowDefinitions>
+   <Grid Margin="20,0">
+    <StackPanel Orientation="Horizontal">
+     <Border Width="41" Height="41" CornerRadius="11" Background="#55E1C0">
+      <Path HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 0 6 L 11 0 22 6 11 12 Z M 0 11 L 11 17 22 11 M 0 16 L 11 22 22 16" Stroke="#0F3432" StrokeLineJoin="Round" StrokeThickness="2.4"/>
+     </Border>
+     <TextBlock Text="Docker 入门课" FontWeight="Bold" FontSize="22" Margin="13,0"/>
+    </StackPanel>
+    <StackPanel x:Name="Navigation" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+     <RadioButton Style="{StaticResource toggle}" Content="01   看动画" Tag="0" Click="Navigate" IsChecked="True"/>
+     <RadioButton Style="{StaticResource toggle}" Content="02   图解回顾" Tag="1" Click="Navigate"/>
+     <RadioButton Style="{StaticResource toggle}" Content="03   动手验证" Tag="2" Click="Navigate"/>
+     <RadioButton Style="{StaticResource toggle}" Content="04   对照代码" Tag="3" Click="Navigate"/>
+    </StackPanel>
+    <Button x:Name="LabButton" Content="进阶工作台   ↗" Click="LabClick" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="16,9" FontSize="15"/>
+    <Border Height="1" Background="#23374D" VerticalAlignment="Bottom"/>
+   </Grid>
+   <Grid Grid.Row="1" Margin="22,7,22,14" x:Name="Movie">
+    <Grid.RowDefinitions>
+     <RowDefinition Height="80"/><RowDefinition Height="310"/><RowDefinition Height="98"/>
+     <RowDefinition Height="59"/><RowDefinition Height="76"/>
+    </Grid.RowDefinitions>
+    <Grid>
+     <TextBlock x:Name="Question" Style="{StaticResource heading}"/>
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+      <RadioButton x:Name="First" Content="上集    部署服务" IsChecked="True" Style="{StaticResource toggle}" Click="ChapterClick"/>
+      <RadioButton x:Name="Second" Content="下集    图片往返" Style="{StaticResource toggle}" Click="ChapterClick"/>
+     </StackPanel>
+    </Grid>
+    <Border Grid.Row="1" Style="{StaticResource panel}" Background="#0E1C2B">
+     <local:LessonScene x:Name="Scene" Margin="1"/>
+    </Border>
+    <Grid Grid.Row="2" Margin="6,4,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <TextBlock x:Name="SceneName" FontSize="22" Foreground="{StaticResource Mint}" FontWeight="Bold"/>
+     <TextBlock x:Name="Caption" Grid.Column="1" FontSize="19" LineHeight="31" Foreground="#DDEAF9"/>
+    </Grid>
+    <UniformGrid x:Name="Steps" Grid.Row="3" Rows="1"/>
+    <Grid Grid.Row="4" Margin="0,4,0,0">
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="Play" Width="124" Click="PlayClick" Style="{StaticResource go}"/>
+      <Button Content="↺   重播本集" Click="Restart"/>
+      <Button Content="上一步" Click="Previous"/>
+      <TextBlock Style="{StaticResource quiet}" Text="示意动画，不会操作本机。点击上方步骤可逐段看。" Margin="20,0"/>
+     </StackPanel>
+     <Button VerticalAlignment="Center" x:Name="Next" Style="{StaticResource go}" HorizontalAlignment="Right" Click="NextClick"/>
+    </Grid>
+   </Grid>
+
+   <Grid Grid.Row="1" x:Name="Review" Visibility="Collapsed" Margin="22,7,22,14">
+    <Grid.RowDefinitions><RowDefinition Height="77"/><RowDefinition Height="186"/><RowDefinition Height="198"/><RowDefinition Height="100"/><RowDefinition/></Grid.RowDefinitions>
+    <TextBlock Text="部署做一次，每张图片再走一次往返" Style="{StaticResource heading}"/>
+    <TextBlock Style="{StaticResource quiet}" Text="点启动时，窗口指挥 Docker。点发图时，窗口请求检测服务。" HorizontalAlignment="Right"/>
+    <Border Grid.Row="1" Style="{StaticResource panel}" Padding="22,12">
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="218"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="A   先部署" FontSize="22" FontWeight="Bold" Foreground="#77BDFF"/>
+       <TextBlock Text="让机器能接收图片" Margin="0,9,0,0"/>
+       <TextBlock Text="由 Docker 执行" Style="{StaticResource quiet}" Margin="0,8,0,0"/>
+      </StackPanel>
+      <Grid Grid.Column="1">
+       <UniformGrid Rows="1" x:Name="BuildCards"/>
+       <TextBlock Text="→" Margin="292,0,0,0" HorizontalAlignment="Left" FontSize="27" Foreground="#77BDFF"/>
+       <TextBlock Text="→" Margin="604,0,0,0" HorizontalAlignment="Left" FontSize="27" Foreground="#77BDFF"/>
+      </Grid>
+     </Grid>
+    </Border>
+    <Border Grid.Row="2" Margin="0,12,0,0" Style="{StaticResource panel}" Padding="22,12">
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="218"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="B   再调用" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Mint}"/>
+       <TextBlock Text="让一张图得到结果" Margin="0,9,0,0"/>
+       <TextBlock Text="由 WPF 发起" Style="{StaticResource quiet}" Margin="0,8,0,0"/>
+      </StackPanel>
+      <Grid Grid.Column="1">
+       <UniformGrid Rows="1" x:Name="CallCards"/>
+       <TextBlock Text="→" Margin="292,0,0,0" HorizontalAlignment="Left" FontSize="27" Foreground="{StaticResource Mint}"/>
+       <TextBlock Text="→" Margin="604,0,0,0" HorizontalAlignment="Left" FontSize="27" Foreground="{StaticResource Mint}"/>
+      </Grid>
+     </Grid>
+    </Border>
+    <Border Grid.Row="3" Style="{StaticResource panel}" Background="#152D37" Margin="0,12,0,0" Padding="23,8">
+     <StackPanel VerticalAlignment="Center">
+      <TextBlock Text="小测验     停止容器后，本机还保留什么？" Style="{StaticResource label}"/>
+      <TextBlock x:Name="Answer" Text="选一个答案，然后去下一页亲手验证。" Margin="0,6,0,0" Foreground="#A8DAD3" FontSize="15"/>
+     </StackPanel>
+    </Border>
+    <StackPanel Orientation="Horizontal" Grid.Row="3" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,12,16,0">
+     <Button Content="镜像和模型文件" Tag="yes" Click="Quiz"/><Button Content="运行中的服务" Tag="no" Click="Quiz"/>
+    </StackPanel>
+    <TextBlock Grid.Row="4" Text="进阶工作台里的“本机 TensorRT”可直接在显卡上检测。只有 Docker 路径才会把图片发给容器。" Style="{StaticResource quiet}"/>
+    <Button Grid.Row="4" Content="去动手验证   →" Tag="2" Style="{StaticResource go}" Click="Navigate" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+   </Grid>
+   <Grid Grid.Row="1" x:Name="Practice" Visibility="Collapsed" Margin="22,7,22,14">
+    <Grid.RowDefinitions><RowDefinition Height="74"/><RowDefinition Height="466"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="383"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <TextBlock Text="部署服务，再发一张图" Style="{StaticResource heading}"/>
+    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <TextBlock x:Name="ActiveLab" Text="本机实验" Foreground="#FFCD89" Margin="0,0,10,0"/>
+     <Button Content="新建 / 切换环境" Click="ChooseLab"/>
+     <Button Content="刷新状态" Tag="refresh" Click="LiveClick"/>
+    </StackPanel>
+    <Border Grid.Row="1" Style="{StaticResource panel}" Padding="20,17">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+      <TextBlock Text="A    准备服务" Style="{StaticResource label}" Foreground="#77BDFF"/>
+      <StackPanel Grid.Row="1" VerticalAlignment="Center">
+       <TextBlock Text="1    镜像   /   打包好的程序" Style="{StaticResource label}" FontSize="17"/>
+       <TextBlock x:Name="ImageState" Style="{StaticResource quiet}" Margin="0,8,0,11"/>
+       <Button x:Name="Build" Content="构建镜像" Tag="build" Click="LiveClick" Margin="0" Padding="12,8"/>
+      </StackPanel>
+      <StackPanel Grid.Row="2" VerticalAlignment="Center">
+       <TextBlock Text="2    容器   /   程序运行的环境" Style="{StaticResource label}" FontSize="17"/>
+       <TextBlock x:Name="ContainerState" Style="{StaticResource quiet}" Margin="0,8,0,11"/>
+       <UniformGrid Rows="1" Margin="-4,0">
+        <Button x:Name="Start" Content="启动容器" Tag="start" Click="LiveClick" Padding="6,8"/>
+        <Button x:Name="Stop" Content="停止容器" Tag="stop" Click="LiveClick" Padding="6,8"/>
+       </UniformGrid>
+      </StackPanel>
+      <StackPanel Grid.Row="3" VerticalAlignment="Center">
+       <TextBlock Text="3    检测服务   /   可以接图了吗？" Style="{StaticResource label}" FontSize="17"/>
+       <TextBlock x:Name="ModelState" Style="{StaticResource quiet}" Margin="0,8,0,11"/>
+       <UniformGrid Rows="1" Margin="-4,0">
+        <Button x:Name="LoadModel" Content="切换到白墨模型" Tag="load" Click="LiveClick" Padding="4,8"/>
+        <Button x:Name="OtherModel" Content="换通用检测" Tag="other" Click="LiveClick" Padding="4,8"/>
+       </UniformGrid>
+      </StackPanel>
+     </Grid>
+    </Border>
+    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource panel}" Margin="14,0,0,0" Padding="21,15">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="228"/><RowDefinition Height="92"/><RowDefinition/></Grid.RowDefinitions>
+      <TextBlock Text="B    发送图片" Foreground="{StaticResource Mint}" Style="{StaticResource label}"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+       <StackPanel x:Name="InkSamples" Orientation="Horizontal">
+       <RadioButton Content="白墨样本" IsChecked="True" Tag="0" Click="Pick" Style="{StaticResource toggle}"/>
+       <RadioButton Content="空白样本" Tag="1" Click="Pick" Style="{StaticResource toggle}"/>
+       <RadioButton Content="贴边样本" Tag="2" Click="Pick" Style="{StaticResource toggle}"/>
+       </StackPanel>
+       <Button Content="选本机图片" Click="PickLocal" Padding="13,6"/>
+       <Button x:Name="SaveImage" Content="保存结果" Click="SavePhoto" Padding="13,6" IsEnabled="False"/>
+      </StackPanel>
+      <Grid Grid.Row="1" Margin="4,8">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="204"/><ColumnDefinition/><ColumnDefinition Width="204"/></Grid.ColumnDefinitions>
+       <Border Background="#0A1521" CornerRadius="9" Padding="6"><Image x:Name="InputPhoto" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+       <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock Text="桌面程序     →     容器" Foreground="#85C7FF" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="Sent" Style="{StaticResource quiet}" Margin="0,7,0,0" HorizontalAlignment="Center"/>
+        <Border Background="#1B3048" Padding="14,8" Margin="0,14" CornerRadius="8">
+         <TextBlock x:Name="Mapping" Text="本机 8787    ⇄    容器 8080" HorizontalAlignment="Center"/>
+        </Border>
+        <TextBlock Text="桌面程序     ←     容器" Foreground="#FFCE85" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="Received" Style="{StaticResource quiet}" Margin="0,7,0,0" HorizontalAlignment="Center"/>
+       </StackPanel>
+       <Border Grid.Column="2" Background="#0A1521" CornerRadius="9" Padding="6">
+        <Grid>
+         <TextBlock x:Name="EmptyPhoto" Text="等待容器返回标注图" Style="{StaticResource quiet}" HorizontalAlignment="Center"/>
+         <Image x:Name="OutputPhoto" RenderOptions.BitmapScalingMode="HighQuality"/>
+        </Grid>
+       </Border>
+      </Grid>
+      <Border Grid.Row="2" CornerRadius="9" Background="#0B1725" Margin="4,5" Padding="15,6">
+       <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="Outcome" FontWeight="Bold" Foreground="{StaticResource Mint}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="Endpoint" FontSize="14" Margin="0,6,0,0" Foreground="#B6CCE0" TextWrapping="Wrap"/>
+       </StackPanel>
+      </Border>
+      <DockPanel Grid.Row="3" LastChildFill="True" Margin="4,6,0,0">
+       <StackPanel Width="285" Margin="0,0,20,0" VerticalAlignment="Center">
+        <DockPanel><TextBlock Text="最低置信度（越高越严格）" FontSize="14"/><TextBlock HorizontalAlignment="Right" FontWeight="Bold" Foreground="{StaticResource Mint}" Text="{Binding ElementName=Score,Path=Value,StringFormat=F2}"/></DockPanel>
+        <Slider x:Name="Score" Minimum=".01" Maximum=".99" Value=".25" TickFrequency=".01" IsSnapToTickEnabled="True" ValueChanged="ScoreChanged" ToolTip="提高阈值可过滤低分目标，调整后点击发送重试。"/>
+       </StackPanel>
+       <Button x:Name="Send" Content="发送图片，查看返回结果   →" Tag="send" Style="{StaticResource go}" Click="LiveClick" VerticalAlignment="Center"/>
+      </DockPanel>
+     </Grid>
+    </Border>
+    <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="4,6,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="200"/></Grid.ColumnDefinitions>
+     <TextBlock x:Name="Hint" FontSize="17" LineHeight="27" Foreground="#C9DDEE"/>
+     <Button Grid.Column="1" Content="对照实际代码   →" Tag="3" Click="Navigate" VerticalAlignment="Center"/>
+    </Grid>
+   </Grid>
+   <Border x:Name="ChooseEnvironment" Grid.Row="1" Visibility="Collapsed" Background="#DA07101A">
+    <Border Style="{StaticResource panel}" Width="760" Padding="32" VerticalAlignment="Center">
+     <StackPanel>
+      <TextBlock Text="在同一台电脑上，再部署一套服务" Style="{StaticResource heading}"/>
+      <TextBlock Text="选一个空闲的本机端口。每个端口有自己的镜像标签、容器和网络，两套环境只读共享模型目录。输入用过的端口可以切回去。" Style="{StaticResource quiet}" Margin="0,14" LineHeight="26"/>
+      <StackPanel Orientation="Horizontal">
+       <TextBlock Text="本机端口" Margin="0,0,14,0"/>
+       <TextBox x:Name="Port" Width="115" MaxLength="5" Text="8788" FontSize="19" IsReadOnly="False" Padding="12,8" VerticalContentAlignment="Center" CaretBrush="White" TextChanged="PortChanged"/>
+       <Button Content="默认环境 8787" Click="DefaultLab"/>
+      </StackPanel>
+      <Border Background="#0B1522" Padding="18" Margin="0,16" CornerRadius="10">
+       <TextBlock x:Name="Plan" Foreground="{StaticResource Mint}" LineHeight="28"/>
+      </Border>
+      <TextBlock Text="“选择环境”只查看现状。“构建并部署”会运行 Docker 构建和启动命令。首次下载依赖可能需要几分钟。" Style="{StaticResource quiet}" LineHeight="25"/>
+      <WrapPanel Margin="-4,18,0,0">
+       <Button Content="取消" Click="Dismiss"/>
+       <Button x:Name="RemoveLab" Content="移除当前实验" Click="RemoveExperiment" Foreground="#FFAC95"/>
+       <Button Content="选择环境" Tag="refresh" Click="ApplyLab"/>
+       <Button Content="构建并部署" Tag="deploy" Click="ApplyLab" Style="{StaticResource go}"/>
+      </WrapPanel>
+     </StackPanel>
+    </Border>
+   </Border>
+   <Grid Grid.Row="1" x:Name="Code" Visibility="Collapsed" Margin="22,7,22,14">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="270"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="73"/><RowDefinition/><RowDefinition Height="70"/></Grid.RowDefinitions>
+    <TextBlock Grid.ColumnSpan="2" Text="刚才的动作，分别写在哪儿？" Style="{StaticResource heading}"/>
+    <Border Grid.Row="1" Style="{StaticResource panel}" Padding="12">
+     <UniformGrid x:Name="Locations" Columns="1"/>
+    </Border>
+    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource panel}" Margin="14,0,0,0" Padding="22">
+     <DockPanel>
+      <TextBlock DockPanel.Dock="Top" x:Name="Why" FontSize="18" LineHeight="30" Margin="0,0,0,15"/>
+      <TextBlock DockPanel.Dock="Top" x:Name="FileName" Foreground="{StaticResource Mint}" Margin="0,0,0,13"/>
+      <TextBox x:Name="Excerpt" FontFamily="Consolas, Microsoft YaHei UI" Padding="14" FontSize="16" VerticalScrollBarVisibility="Auto" IsReadOnly="True" TextWrapping="Wrap" Background="#0A1522" Foreground="#D1E4F7"/>
+     </DockPanel>
+    </Border>
+    <Button Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Content="←   返回动手验证" Tag="2" Click="Navigate"/>
+    <TextBlock Grid.Row="2" Grid.Column="1" Text="片段直接读取本项目的源文件，行号与当前文件同步。" Margin="20,0" Style="{StaticResource quiet}"/>
+    <Button Grid.Row="2" Grid.Column="1" Content="在工作台查看完整文件   ↗" Click="SourceClick" Style="{StaticResource go}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+   </Grid>
+  </Grid>
+ </Viewbox>
+</UserControl>

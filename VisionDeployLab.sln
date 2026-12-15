@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12503.80 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VisionDeployLab", "src\Desktop\VisionDeployLab.csproj", "{92EAB9BD-88DB-4C94-A274-A128278AA453}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VisionCore", "src\Core\VisionCore.vcxproj", "{78290466-0731-447B-86C6-63AB04F1E0C0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{92EAB9BD-88DB-4C94-A274-A128278AA453}.Debug|x64.ActiveCfg = Debug|x64
+		{92EAB9BD-88DB-4C94-A274-A128278AA453}.Debug|x64.Build.0 = Debug|x64
+		{92EAB9BD-88DB-4C94-A274-A128278AA453}.Release|x64.ActiveCfg = Release|x64
+		{92EAB9BD-88DB-4C94-A274-A128278AA453}.Release|x64.Build.0 = Release|x64
+		{78290466-0731-447B-86C6-63AB04F1E0C0}.Debug|x64.ActiveCfg = Debug|x64
+		{78290466-0731-447B-86C6-63AB04F1E0C0}.Debug|x64.Build.0 = Debug|x64
+		{78290466-0731-447B-86C6-63AB04F1E0C0}.Release|x64.ActiveCfg = Release|x64
+		{78290466-0731-447B-86C6-63AB04F1E0C0}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

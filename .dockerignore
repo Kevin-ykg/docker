@@ -1,0 +1,11 @@
+**
+!src/
+!src/Core/
+!src/Core/*.cpp
+!src/Core/*.h
+!src/Server/
+!src/Server/*
+!deps/
+!deps/ort/
+!deps/ort/**
+!deps/json.hpp
