@@ -1,0 +1,236 @@
+<Window x:Class="VisionDeployLab.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:local="clr-namespace:VisionDeployLab"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Vision Deploy Lab   •   视觉部署实验室"
+ Width="1440" Height="900" MinWidth="1080" MinHeight="720" WindowStartupLocation="CenterScreen"
+ FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#EBF2FA" Background="#0B121C" UseLayoutRounding="True">
+ <Window.Resources>
+  <SolidColorBrush x:Key="accent" Color="#56E5C1"/>
+  <Style TargetType="TextBlock">
+   <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#223347"/><Setter Property="Foreground" Value="#E1EAF4"/>
+   <Setter Property="Margin" Value="3"/><Setter Property="Padding" Value="13,8"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="btn" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="btn" Property="Opacity" Value=".73"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="btn" Property="Opacity" Value=".5"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="btn" Property="Opacity" Value=".55"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource accent}"/><Setter Property="Foreground" Value="#092420"/><Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Padding" Value="9,6"/><Setter Property="Margin" Value="3"/>
+   <Setter Property="Foreground" Value="#DBE9F6"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+       <Border CornerRadius="6" Background="#19283A" BorderBrush="#32455B" BorderThickness="1">
+        <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12" Data="M 0 0 L 5 5 10 0" Stroke="#73D9C0" StrokeThickness="1.5"/>
+       </Border>
+      </ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <TextBlock Margin="12,0,32,0" VerticalAlignment="Center" Text="{TemplateBinding SelectionBoxItem}" TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
+     <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+      <Border Background="#1E3044" BorderBrush="#3C536D" BorderThickness="1" CornerRadius="5" Padding="4" MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}">
+       <ScrollViewer MaxHeight="315" CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+      </Border>
+     </Popup>
+    </Grid>
+   </ControlTemplate></Setter.Value></Setter>
+   <Setter Property="ItemContainerStyle"><Setter.Value><Style TargetType="ComboBoxItem">
+    <Setter Property="Foreground" Value="#EDF6FF"/>
+    <Setter Property="Padding" Value="9,6"/>
+    <Style.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter Property="Foreground" Value="#102338"/></Trigger>
+     <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#102338"/></Trigger></Style.Triggers>
+   </Style></Setter.Value></Setter>
+   <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+   <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="block" TargetType="Border">
+   <Setter Property="Background" Value="#141F2E"/><Setter Property="BorderBrush" Value="#223044"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="16"/><Setter Property="Margin" Value="5"/>
+  </Style>
+  <Style x:Key="head" TargetType="TextBlock"><Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,10"/></Style>
+  <Style x:Key="body" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#B7C8DA"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="23"/>
+   <Setter Property="Margin" Value="0,5,0,12"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#0C1521"/><Setter Property="Foreground" Value="#B8D3E5"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="12"/>
+   <Setter Property="IsReadOnly" Value="True"/><Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/>
+   <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+  </Style>
+  <Style TargetType="TabItem">
+   <Setter Property="Foreground" Value="#93A9C0"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem">
+    <Border x:Name="tab" Padding="16,10" Margin="2,0,2,8" CornerRadius="6">
+     <ContentPresenter ContentSource="Header"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White"/></Trigger>
+     <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="{StaticResource accent}"/><Setter TargetName="tab" Property="Background" Value="#143532"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Background="#0B121C">
+ <Border x:Name="Workspace" Visibility="Collapsed" Padding="19,12" Background="#0B121C">
+ <Grid x:Name="Shell">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="6,2,6,15">
+   <Border Background="{StaticResource accent}" CornerRadius="10" Width="42" Height="42">
+    <Grid><Path Data="M 4 11 L 4 4 11 4 M 19 4 L 26 4 26 11 M 26 19 L 26 26 19 26 M 11 26 L 4 26 4 19" Stroke="#092320" StrokeThickness="2.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Ellipse Width="10" Height="10" Fill="#092320"/></Grid>
+   </Border>
+   <StackPanel Margin="13,0,0,0"><TextBlock Text="视觉部署实验室" FontSize="21" FontWeight="Bold"/>
+    <TextBlock Text="VISION DEPLOY LAB    /    C++   ×   WPF" FontFamily="Consolas" Foreground="#87A4BB" FontSize="12"/></StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+    <Button Content="←  返回 Docker 入门课" Margin="0,0,22,0" Click="BackToLesson" IsEnabled="{Binding Available}" Style="{StaticResource action}"/>
+    <TextBlock Text="{Binding Endpoint}" Margin="0,0,12,0" Foreground="#90A8C0"/>
+    <TextBlock Text="{Binding Server}" Foreground="{StaticResource accent}"/>
+    <Button Content="检查连接" Margin="18,0,0,0" Tag="health" Click="Action" IsEnabled="{Binding Available}"/>
+   </StackPanel>
+  </DockPanel>
+  <TabControl x:Name="Pages" Grid.Row="1" BorderThickness="0" Background="Transparent" Foreground="#EAF3FF" Padding="0">
+   <TabItem Header="01    推理实验">
+    <Grid IsEnabled="{Binding Available}">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="317"/></Grid.ColumnDefinitions>
+     <DockPanel Margin="2,0,2,6" Grid.ColumnSpan="2">
+      <ComboBox x:Name="RouteBox" ItemsSource="{Binding Routes}" Width="241" SelectionChanged="RouteChanged"/>
+      <Button Content="正样本" Tag="positive" Click="Action"/>
+      <Button Content="空白" Tag="blank" Click="Action"/>
+      <Button Content="打开图片" Tag="open" Click="Action" DockPanel.Dock="Right"/>
+      <Button Content="›" Tag="forward" Click="Action" DockPanel.Dock="Right" ToolTip="下一张"/>
+      <Button Content="‹" Tag="back" Click="Action" DockPanel.Dock="Right" ToolTip="上一张"/>
+      <ComboBox x:Name="Gallery" ItemsSource="{Binding Images}" ToolTip="{Binding GalleryTitle}" SelectionChanged="SampleChanged"/>
+     </DockPanel>
+     <Grid Grid.Row="1">
+      <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <UniformGrid Columns="2">
+       <Border Style="{StaticResource block}"><DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding GalleryTitle}" Foreground="#B7CBDE" Margin="0,0,0,12"/>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding FileLabel}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FileLabel}" FontSize="12" Foreground="#9EB2CC" Margin="0,12,0,0"/>
+        <Image Source="{Binding Original}" RenderOptions.BitmapScalingMode="HighQuality"/>
+       </DockPanel></Border>
+       <Border Style="{StaticResource block}"><DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Title}" Foreground="{StaticResource accent}" Margin="0,0,0,12"/>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Counts}" Margin="0,12,0,0" FontSize="13"/>
+        <Image Source="{Binding Preview}" RenderOptions.BitmapScalingMode="HighQuality"/>
+       </DockPanel></Border>
+      </UniformGrid>
+      <Border Grid.Row="1" Style="{StaticResource block}" Padding="13,9">
+       <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Times}" Foreground="#9DB7CD" FontSize="13" Margin="0,0,0,4"/>
+        <ScrollViewer MaxHeight="58" VerticalScrollBarVisibility="Auto"><TextBlock Text="{Binding Instances}" Foreground="{StaticResource accent}" TextWrapping="Wrap"/></ScrollViewer>
+       </DockPanel>
+      </Border>
+     </Grid>
+     <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource block}">
+      <DockPanel>
+       <StackPanel DockPanel.Dock="Top">
+        <DockPanel><TextBlock Text="置信度阈值" /><TextBlock HorizontalAlignment="Right" Text="{Binding Confidence,StringFormat=F2}" Foreground="{StaticResource accent}"/></DockPanel>
+        <Slider Minimum=".01" Maximum=".99" TickFrequency=".01" IsSnapToTickEnabled="True" Value="{Binding Confidence}" Margin="0,6,0,10"/>
+        <DockPanel><TextBlock Text="NMS 交并比" /><TextBlock HorizontalAlignment="Right" Text="{Binding Iou,StringFormat=F2}" Foreground="{StaticResource accent}"/></DockPanel>
+        <Slider Minimum=".01" Maximum="1" TickFrequency=".01" IsSnapToTickEnabled="True" Value="{Binding Iou}" Margin="0,6,0,10"/>
+        <Button Content="▶    完整推理" Style="{StaticResource action}" Click="Action" Tag="full"/>
+        <UniformGrid Columns="2"><Button Content="重跑此步" Click="Action" Tag="repeat"/><Button Content="下一步   →" Click="Action" Tag="next"/></UniformGrid>
+        <TextBlock Text="{Binding Title}" FontSize="17" Margin="0,14,0,0" FontWeight="Bold"/>
+        <TextBlock Text="{Binding Note}" Style="{StaticResource body}" FontSize="13"/>
+        <Button Content="{Binding Code}" Tag="source" Click="Action" Foreground="{StaticResource accent}" FontFamily="Consolas" Margin="0,0,0,9" Padding="5" ToolTip="查看本步 C++ 实现"/>
+       </StackPanel>
+       <TextBox Text="{Binding Details,Mode=OneWay}" FontSize="12"/>
+      </DockPanel>
+     </Border>
+     <UniformGrid Grid.Row="2" Grid.ColumnSpan="2" Rows="1" x:Name="Pipeline" Margin="2,6,2,2"/>
+    </Grid>
+   </TabItem>
+   <TabItem Header="02    模型与导出">
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Border Style="{StaticResource block}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel IsEnabled="{Binding Available}">
+      <TextBlock Text="从训练产物到部署文件" Style="{StaticResource head}"/>
+      <TextBlock Text="入门检测    YOLO26n    /    80 类" Foreground="{StaticResource accent}"/>
+      <TextBlock Style="{StaticResource body}" Text="复制本项目 yolo26n.pt，在本机导出固定尺寸 ONNX。用 bus.jpg 跑 4 次 Python 参考推理，记录类别、框和耗时。导出完成后重新加载模型。"/>
+      <Button Tag="export" Content="重新导出入门模型并记录参考值" Click="Action"/>
+      <Button Tag="demo" Content="加载本地 demo.onnx" Click="Action"/>
+      <Separator Margin="0,20"/>
+      <TextBlock Text="白墨残留    YOLOv8m    /    实例分割" Foreground="{StaticResource accent}"/>
+      <TextBlock Style="{StaticResource body}" Text="Windows 读取指定的 FP32 engine。容器使用经 SHA-256 校验的同源 ONNX。输入为单张 640 × 640 图像，输出包含 8,400 个候选和 32 张掩膜原型。"/>
+      <UniformGrid Columns="2"><Button Content="加载 TensorRT" Tag="engine" Click="Action"/><Button Content="加载本地 ink.onnx" Tag="ink" Click="Action"/></UniformGrid>
+      <TextBlock Style="{StaticResource body}" Text="右侧显示加载后的模型信息。预热会用零张量实际执行一次前向。返回推理实验页时，以顶部选择的路径为准。"/>
+     </StackPanel></ScrollViewer></Border>
+     <Border Style="{StaticResource block}" Grid.Column="1"><DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="文件与加载回执" Style="{StaticResource head}"/>
+      <TextBox Text="{Binding ModelInfo,Mode=OneWay}"/>
+     </DockPanel></Border>
+    </Grid>
+   </TabItem>
+   <TabItem Header="03    容器部署">
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="445"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Border Style="{StaticResource block}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel IsEnabled="{Binding Available}">
+      <TextBlock Text="部署一个 C++ 推理服务" Style="{StaticResource head}"/>
+      <TextBlock Style="{StaticResource body}" Text="01   Dockerfile 分阶段编译与打包。Compose 挂载只读模型目录，把右上角的本机端口映射到容器 8080。"/>
+      <UniformGrid Columns="2"><Button Tag="build" Content="构建镜像" Click="Action"/><Button Tag="start" Content="启动并等待" Click="Action" Style="{StaticResource action}"/></UniformGrid>
+      <TextBlock Style="{StaticResource body}" Text="02   检查容器进程和模型就绪状态。日志中的请求路径和响应码可用于定位故障。"/>
+      <UniformGrid Columns="3"><Button Tag="ps" Content="容器状态" Click="Action"/><Button Tag="health" Content="检查模型" Click="Action"/><Button Tag="logs" Content="服务日志" Click="Action"/></UniformGrid>
+      <TextBlock Style="{StaticResource body}" Text="03   新模型先加载和预热，再切换。使用错误模型名和损坏的图片触发 422，随后请求正常图片，确认服务可恢复。"/>
+      <UniformGrid Columns="2"><Button Tag="switch" Content="切换至入门模型" Click="Action"/><Button Tag="rollback" Content="恢复白墨模型" Click="Action"/>
+       <Button Tag="fault" Content="故障演练" Click="Action"/><Button Tag="stop" Content="停止服务" Click="Action"/></UniformGrid>
+      <TextBlock Style="{StaticResource body}" Text="04   回到推理实验，选择对应的 Docker 路径运行。若服务中的模型已切换，重新选择该路径加载。"/>
+     </StackPanel></ScrollViewer></Border>
+     <Border Style="{StaticResource block}" Grid.Column="1"><DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="命令与操作日志" Style="{StaticResource head}"/>
+      <TextBox Text="{Binding Logs,Mode=OneWay}" TextChanged="ScrollLog"/>
+     </DockPanel></Border>
+    </Grid>
+   </TabItem>
+   <TabItem Header="04    性能对照">
+    <Border Style="{StaticResource block}"><DockPanel>
+     <StackPanel DockPanel.Dock="Top">
+      <TextBlock Text="同图对照    /    毫秒" Style="{StaticResource head}"/>
+      <TextBlock Style="{StaticResource body}" Text="Ink 使用白墨正样本，Bus 使用公交车图。固定置信度 0.25 和 IoU 0.45。测试会临时切换容器模型，结束后恢复。"/>
+      <Button HorizontalAlignment="Left" IsEnabled="{Binding Available}" Content="运行五条 C++ 路径并读取 Python 参考" Click="Action" Tag="bench" Style="{StaticResource action}"/>
+      <TextBlock Style="{StaticResource body}" Text="加载含预热。首次调用单列，其他列为随后 3 次的均值。热调用含互操作或 HTTP 往返，关闭 PNG 返回。Python 来自上次导出，包含读取图片的开销，模型头也可能不同。"/>
+     </StackPanel>
+     <TextBox Text="{Binding Report,Mode=OneWay}" FontSize="16" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto"/>
+    </DockPanel></Border>
+   </TabItem>
+   <TabItem Header="05    教学手册">
+    <Border Style="{StaticResource block}"><TextBox Text="{Binding Guide,Mode=OneWay}" FontSize="16" TextBlock.LineHeight="29" Padding="24"/></Border>
+   </TabItem>
+   <TabItem x:Name="SourcePage" Header="06    源码对照">
+    <Border Style="{StaticResource block}"><DockPanel>
+     <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+      <Button Content="返回推理" Tag="return" Click="Action"/>
+      <Button Content="共享推理" Tag="Lab" Click="Action"/><Button Content="GPU 后端" Tag="TensorRT" Click="Action"/>
+      <Button Content="DLL 接口" Tag="Interop" Click="Action"/><Button Content="WPF 调用" Tag="Inference" Click="Action"/>
+      <Button Content="HTTP 服务" Tag="main" Click="Action"/><Button Content="Dockerfile" Tag="Dockerfile" Click="Action"/>
+      <Button Content="Compose" Tag="compose" Click="Action"/>
+     </WrapPanel>
+     <TextBlock x:Name="SourceTitle" DockPanel.Dock="Top" Foreground="{StaticResource accent}" Margin="5,0,0,10"/>
+     <TextBox x:Name="SourceCode" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" FontSize="15" IsReadOnlyCaretVisible="True"/>
+    </DockPanel></Border>
+   </TabItem>
+   <TabItem Header="操作日志"><Border Style="{StaticResource block}"><TextBox Text="{Binding Logs,Mode=OneWay}" TextChanged="ScrollLog"/></Border></TabItem>
+  </TabControl>
+  <DockPanel Grid.Row="2" Margin="7,8,7,0">
+   <TextBlock DockPanel.Dock="Right" Text="FP32    /    BATCH 01    /    x64" FontFamily="Consolas" Foreground="#7C97AF"/>
+   <TextBlock Text="{Binding Status}" ToolTip="{Binding Status}" TextTrimming="CharacterEllipsis" Foreground="#A6C0D6" FontSize="13"/>
+  </DockPanel>
+ </Grid>
+ </Border>
+ <local:DockerLesson x:Name="Lesson"/>
+ </Grid>
+</Window>

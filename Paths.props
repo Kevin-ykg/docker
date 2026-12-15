@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <LabRoot>$(MSBuildThisFileDirectory)</LabRoot>
+    <OpenCvRoot Condition="'$(OpenCvRoot)'==''">$(LabRoot)..\..\hand-eyes\third_party\opencv\build</OpenCvRoot>
+    <TrtRoot Condition="'$(TrtRoot)'==''">$(LabRoot)..\..\YOLO\VisionTensorRT</TrtRoot>
+    <CudaRoot Condition="'$(CudaRoot)'==''">$(CUDA_PATH)</CudaRoot>
+    <OrtRoot Condition="'$(OrtRoot)'==''">$(USERPROFILE)\.nuget\packages\microsoft.ml.onnxruntime\1.24.4</OrtRoot>
+    <CvSuffix Condition="'$(Configuration)'=='Debug'">d</CvSuffix>
+  </PropertyGroup>
+</Project>
